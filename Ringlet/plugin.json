@@ -1,0 +1,46 @@
+{
+  "name": "Ringlet",
+  "manufacturer": "PoC",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "PKfB",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Ringlet",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "Pitch"
+    },
+    {
+      "parameter": 2,
+      "label": "Structre"
+    },
+    {
+      "parameter": 3,
+      "label": "Bright"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 4,
+      "label": "Damping"
+    },
+    {
+      "parameter": 6,
+      "label": "Model"
+    },
+    {
+      "parameter": 0,
+      "label": "Mix"
+    }
+  ],
+  "file32": "VST/ringlet-arm32.so",
+  "file64": "VST/ringlet-arm64.so",
+  "description": "Proof-of-concept port of the Mutable Instruments Rings resonator as a Knob FX.",
+  "author": "PoC",
+  "url": "",
+  "license": "MIT"
+}
