@@ -1,7 +1,7 @@
 {
   "name": "Ringlet",
-  "manufacturer": "PoC",
-  "version": "1.0.0",
+  "manufacturer": "Kris Jenkins",
+  "version": "0.1.0",
   "format": "vst2",
   "kind": "effect",
   "uid": "PKfB",
@@ -39,8 +39,8 @@
   ],
   "file32": "VST/ringlet-arm32.so",
   "file64": "VST/ringlet-arm64.so",
-  "description": "Proof-of-concept port of the Mutable Instruments Rings resonator as a Knob FX.",
-  "author": "PoC",
-  "url": "",
+  "description": "A port of the Mutable Instruments Rings resonator as a Knob FX for the MPC Sample.",
+  "author": "Kris Jenkins",
+  "url": "https://github.com/krisajenkins/mpc-sample",
   "license": "MIT"
 }

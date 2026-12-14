@@ -1,15 +1,44 @@
-# Ringlet (proof of concept)
+# Ringlet
 
-A stripped-down port of the Mutable Instruments Rings resonator as an MPC Sample Knob FX,
-built with the MPC Plugin Builder SDK (v1.1). Untested on hardware: it builds for arm32/arm64
-and passes the SDK host simulator and validator.
+A port of the Mutable Instruments Rings resonator to the **Akai MPC Sample**, as a Knob FX.
 
-Knobs: Pitch, Structure, Brightness. SHIFT: Damping, Model, Mix.
-Hidden (fixed on the MPC Sample): Position 50%, Polyphony 2.
+Feed it drums or samples and they ring a tuned modal, string or FM resonator. Rings' own onset detector listens to the incoming audio and strums the resonator on each transient, so the input is the exciter.
 
-The audio input is the exciter; strums come from Rings' own onset detector on the input.
-No MIDI reaches Knob FX, so pitch comes from the knob.
+**Status: v0.1.0, untested on hardware.** It builds for arm32 and arm64 and passes the SDK's validator and host simulator. A crash in a plugin restarts the MPC, so try it on a scratch project first.
 
-Credits: Rings DSP and stmlib (c) Emilie Gillet, MIT licence (see src/rings, src/stmlib/LICENSE).
-Only change to upstream DSP: kSampleRate 48000 -> 44100 in rings/dsp/dsp.h.
-Build: python tools/build.py <path-to-Ringlet> from the SDK folder.
+## Install
+
+1. Update the MPC Sample to firmware 1.4 or later.
+2. In MIDI Config, turn on **Dev Enhancements (Beta)** and **Custom Plug-In Support**.
+3. Put the MPC in SD Card Access mode and copy the `Kris Jenkins - VST - Ringlet` folder into `VST2 Plugins` on the microSD card.
+4. Ringlet appears at the bottom of the Knob FX (and Input FX) list.
+
+## Controls
+
+| Knob | Normal     | With SHIFT |
+| ---- | ---------- | ---------- |
+| 1    | Pitch      | Damping    |
+| 2    | Structure  | Model      |
+| 3    | Brightness | Mix        |
+
+- **Pitch:** the resonator's note, in semitones (MIDI 24–84). Knob FX get no MIDI, so this is a tuned drone rather than a playable voice.
+- **Model:** Modal, Sympathetic, String, FM, Quantized Sympathetic, String + Reverb.
+- **Fixed:** Position 50%, Polyphony 2.
+
+Programs: **Bell**, **Strings**, **Gong**.
+
+## Differences from the module
+
+- No V/OCT or MIDI pitch: pitch comes from the knob.
+- No strum input: strums come from onsets in the incoming audio.
+- No internal exciter: the audio input is the exciter.
+- Only six knobs, so Position, Polyphony, chord and FM are fixed.
+- Runs at 44.1 kHz, so reverb and chorus times are about 9% longer than on the module.
+
+## Credits
+
+Rings DSP and stmlib by Emilie Gillet, MIT licence. The only change to the upstream DSP is `kSampleRate` 48000 → 44100 in `rings/dsp/dsp.h`.
+
+Ringlet is not affiliated with or endorsed by Mutable Instruments.
+
+Source: https://github.com/krisajenkins/mpc-sample

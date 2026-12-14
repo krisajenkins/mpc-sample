@@ -1,4 +1,4 @@
-// Ringlet - proof-of-concept port of the Mutable Instruments Rings resonator
+// Ringlet - port of the Mutable Instruments Rings resonator
 // to an MPC Knob FX (MPC Sample) using the MPC Plugin Builder SDK.
 //
 // Rings DSP: (c) Emilie Gillet, MIT licence (see src/rings, src/stmlib).
@@ -154,9 +154,9 @@ private:
     {
         mpc::PluginInfo info;
         info.name         = "Ringlet";
-        info.vendor       = "PoC";
+        info.vendor       = "Kris Jenkins";
         info.uniqueId     = MPC_FOURCC(kUid[0], kUid[1], kUid[2], kUid[3]);
-        info.version      = 1000;
+        info.version      = 100;   // 0.1.0
         info.isInstrument = false;
         info.numInputs    = 2;
         info.numOutputs   = 2;
