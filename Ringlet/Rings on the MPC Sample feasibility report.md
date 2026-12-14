@@ -4,9 +4,9 @@ Dec 13, 2026 · @Kris Jenkins
 
 ## Verdict
 
-> **Update, 14/12/2026:** Ringlet has now been tested on a real MPC Sample, running the latest firmware as of that date, and works with no problems found. The hardware caveats below are kept as written on 13 Dec.
+> **Update, 14/12/2026:** Ringlet has now been tested on a real MPC Sample running firmware 1.4.0, and works with no problems found. The report below has been updated to match. On-device CPU use has not been measured yet.
 
-**Feasible, and mostly done already.** A stripped-down Rings runs inside the MPC Sample's new plugin system as a Knob FX (an audio effect), not as a playable instrument. As a test I built a proof of concept called **Ringlet** with Akai's SDK. It cross-compiles for the MPC Sample (arm64) and passes the SDK's validator and host simulator with no failures. The one thing left is a test on a real unit.
+**Feasible, and mostly done already.** A stripped-down Rings runs inside the MPC Sample's new plugin system as a Knob FX (an audio effect), not as a playable instrument. As a test I built a proof of concept called **Ringlet** with Akai's SDK. It cross-compiles for the MPC Sample (arm64) and passes the SDK's validator and host simulator with no failures. It has since been tested on a real MPC Sample (firmware 1.4.0) and works.
 
 I found no existing Rings port for the MPC Sample. The nearest things are original-design resonator effects for the bigger MPCs, and paid or free Rings ports on desktop and iPad.
 
@@ -17,7 +17,7 @@ I found no existing Rings port for the MPC Sample. The nearest things are origin
 | Can it be played from the pads like a synth? | No. Effects get no MIDI, so pitch comes from a knob. |
 | Licence OK? | Yes. Rings and stmlib are MIT; credit Emilie Gillet. |
 | Already done by someone? | Not as of 13 Dec 2026. |
-| Effort | Proof of concept: done. Polished release: about 1–3 days, plus hardware testing. |
+| Effort | Proof of concept: done. Hardware test: passed. Polished release: about 1–3 days. |
 
 ## The MPC Sample's plugin support
 
@@ -96,7 +96,7 @@ The SDK only became public in late November, so this could change soon. If you w
 
 ## Risks and caveats
 
-- **Untested on hardware.** Everything above is the simulator plus the validator. A crash restarts the MPC, so try it on a scratch project first.
+- **Hardware testing so far.** Tested on an MPC Sample running firmware 1.4.0 with no problems found, but that's one unit and one session. A plugin crash restarts the MPC, so try new versions on a scratch project first.
 - **Beta platform.** Both the SDK and firmware are labelled beta, and the plugin ABI or knob behaviour could change.
 - **Input level and onset threshold.** Rings was tuned for Eurorack levels. A hidden input-gain stage, and possibly a sensitivity knob, will probably be needed.
 - **44.1 kHz retune.** Pitches are correct, but reverb and chorus times come out about 9% longer than on the module. That's barely audible, and can be fixed by scaling the delay constants if wanted.
@@ -105,7 +105,7 @@ The SDK only became public in late November, so this could change soon. If you w
 
 ## Recommended next steps
 
-1. Copy the Ringlet folder to `VST2 Plugins` on the Sample's microSD, turn on Dev Enhancements and Custom Plug-In Support, and test it on a drum loop. Check the resource monitor.
+1. ~~Copy the Ringlet folder to `VST2 Plugins` on the Sample's microSD, turn on Dev Enhancements and Custom Plug-In Support, and test it on a drum loop.~~ Done 14/12/2026: works on firmware 1.4.0. Still to do: check the resource monitor.
 2. Decide the six knobs. A suggested final map: Pitch (scale-quantized), Structure, Brightness | Damping, Model, Mix, with Position and Polyphony fixed.
 3. Add input gain or onset sensitivity, fix the denormal flush, and decide on pitch-follow vs. a fixed pitch.
 4. Rename it, write the README and credits, and publish it to GitHub and Sample Mods.

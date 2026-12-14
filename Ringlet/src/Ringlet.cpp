@@ -156,7 +156,7 @@ private:
         info.name         = "Ringlet";
         info.vendor       = "Kris Jenkins";
         info.uniqueId     = MPC_FOURCC(kUid[0], kUid[1], kUid[2], kUid[3]);
-        info.version      = 100;   // 0.1.0
+        info.version      = 101;   // 0.1.1
         info.isInstrument = false;
         info.numInputs    = 2;
         info.numOutputs   = 2;
