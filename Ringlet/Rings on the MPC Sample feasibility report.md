@@ -4,6 +4,8 @@ Dec 13, 2026 · @Kris Jenkins
 
 ## Verdict
 
+> **Update, 14/12/2026:** Ringlet has now been tested on a real MPC Sample, running the latest firmware as of that date, and works with no problems found. The hardware caveats below are kept as written on 13 Dec.
+
 **Feasible, and mostly done already.** A stripped-down Rings runs inside the MPC Sample's new plugin system as a Knob FX (an audio effect), not as a playable instrument. As a test I built a proof of concept called **Ringlet** with Akai's SDK. It cross-compiles for the MPC Sample (arm64) and passes the SDK's validator and host simulator with no failures. The one thing left is a test on a real unit.
 
 I found no existing Rings port for the MPC Sample. The nearest things are original-design resonator effects for the bigger MPCs, and paid or free Rings ports on desktop and iPad.

@@ -4,7 +4,7 @@ A port of the Mutable Instruments Rings resonator to the **Akai MPC Sample**, as
 
 Feed it drums or samples and they ring a tuned modal, string or FM resonator. Rings' own onset detector listens to the incoming audio and strums the resonator on each transient, so the input is the exciter.
 
-**Status: v0.1.0, untested on hardware.** It builds for arm32 and arm64 and passes the SDK's validator and host simulator. A crash in a plugin restarts the MPC, so try it on a scratch project first.
+**Status:** tested on an MPC Sample running the latest firmware as of 14/12/2026, with no problems found. It also passes the SDK's validator and host simulator. A crash in a plugin restarts the MPC, so try new versions on a scratch project first.
 
 ## Install
 
